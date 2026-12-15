@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEGEBEREW - Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <div class="brand-overlay">
+                <h1 class="brand-title">KEGEBEREW</h1>
+                <h2 class="brand-subtitle" data-i18n="brand_tagline">
+                    Connect Farmers and Traders Directly
+                </h2>
+                <p class="brand-desc" data-i18n="brand_desc">
+                    List your harvest, find buyers, and trade with trust.
+                </p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+
+            <div class="lang-switcher">
+                <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                <span>|</span>
+                <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
+            </div>
+
+            <div class="form-wrapper">
+                <h2 class="form-title" data-i18n="signup_title">Create Account</h2>
+                <p class="form-subtitle" data-i18n="signup_subtitle">Join the direct marketplace</p>
+
+                <form id="signupForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="fullName" data-i18n="full_name_label">Full Name</label>
+                        <input type="text" id="fullName" name="full_name" placeholder="Enter your full name"
+                            data-i18n-placeholder="full_name_placeholder" required>
+                        <span class="error-msg" id="fullNameError"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email" data-i18n="email_label">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address"
+                            data-i18n-placeholder="email_placeholder" required>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="phone" data-i18n="phone_label">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="e.g. +251 9XX XXX XXX"
+                            data-i18n-placeholder="phone_placeholder" required>
+                        <span class="error-msg" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="role_label">I am a</label>
+                        <div class="role-options">
+                            <label class="role-card">
+                                <input type="radio" name="role" value="farmer" required>
+                                <span class="role-box">
+                                    <strong data-i18n="role_farmer">Farmer</strong>
+                                    <small data-i18n="role_farmer_desc">I want to sell my harvest</small>
+                                </span>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="role" value="trader" required>
+                                <span class="role-box">
+                                    <strong data-i18n="role_trader">Trader</strong>
+                                    <small data-i18n="role_trader_desc">I want to buy harvests</small>
+                                </span>
+                            </label>
+                        </div>
+                        <span class="error-msg" id="roleError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" data-i18n="password_label">Password</label>
+                        <input type="password" id="password" name="password"
+                            placeholder="Create a password (min 6 chars)"
+                            data-i18n-placeholder="signup_password_placeholder" required>
+                        <span class="error-msg" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" data-i18n="confirm_password_label">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirm_password"
+                            placeholder="Re-enter your password" data-i18n-placeholder="confirm_password_placeholder"
+                            required>
+                        <span class="error-msg" id="confirmPasswordError"></span>
+                    </div>
+
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn-submit" data-i18n="sign_up">Sign Up</button>
+                    </div>
+                </form>
+
+
+                <p class="signup-prompt">
+                    <span data-i18n="already_account">Already have an account?</span>
+                    <a href="login.html" class="signup-link" data-i18n="sign_in">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/lang.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
