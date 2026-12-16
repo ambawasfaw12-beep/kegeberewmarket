@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEGEBEREW - About</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="home-body">
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">KEGEBEREW</a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="marketplace.html" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="about.html" class="active" data-i18n="nav_about">About</a>
+                <a href="contact.html" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="lang-pill">
+                    <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
+                </div>
+
+                <a href="login.html" class="btn-nav-login" data-i18n="nav_login">Login</a>
+                <a href="signup.html" class="btn-nav-signup" data-i18n="nav_signup">Sign Up</a>
+
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-top">
+        <h1 data-i18n="about_title">About KEGEBEREW</h1>
+        <p data-i18n="about_sub">We connect farmers and traders directly</p>
+    </section>
+
+
+    <section class="about-area">
+        <div class="about-text">
+            <h2 data-i18n="about_head1">Our Mission</h2>
+            <p data-i18n="about_p1">
+                KEGEBEREW is a direct marketplace where farmers and traders meet without middlemen. Our goal is to help farmers get a fair price for their harvest and help traders find fresh crops easily.
+            </p>
+
+            <h2 data-i18n="about_head2">Why We Built This</h2>
+            <p data-i18n="about_p2">
+                In many areas, farmers lose profit because of too many brokers between them and the buyer. KEGEBEREW removes those extra steps so both sides can trade directly and with trust.
+            </p>
+
+            <h2 data-i18n="about_head3">What You Can Do</h2>
+            <ul class="about-list">
+                <li data-i18n="about_li1">Farmers can list their harvest with price and quantity.</li>
+                <li data-i18n="about_li2">Traders can browse and search available crops.</li>
+                <li data-i18n="about_li3">Both sides can contact each other directly.</li>
+            </ul>
+        </div>
+
+        <div class="about-box">
+            <h3 data-i18n="about_box_title">Quick Facts</h3>
+            <p><strong data-i18n="about_fact1_label">Name:</strong> <span data-i18n="about_fact1_val">KEGEBEREW</span></p>
+            <p><strong data-i18n="about_fact2_label">Type:</strong> <span data-i18n="about_fact2_val">Direct Marketplace</span></p>
+            <p><strong data-i18n="about_fact3_label">Users:</strong> <span data-i18n="about_fact3_val">Farmers & Traders</span></p>
+            <p><strong data-i18n="about_fact4_label">Language:</strong> <span data-i18n="about_fact4_val">English & Amharic</span></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>KEGEBEREW</h3>
+                <p data-i18n="footer_tagline">Direct farmer-to-trader marketplace.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="marketplace.html" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="contact.html" data-i18n="nav_contact">Contact</a>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="nav_contact">Contact</h4>
+                <p>Email: info@kegeberew.et</p>
+                <p>Phone: +251 9XX XXX XXX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KEGEBEREW. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEGEBEREW - Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="home-body">
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">KEGEBEREW</a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="marketplace.html" class="active" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="contact.html" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="lang-pill">
+                    <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
+                </div>
+
+                <a href="login.html" class="btn-nav-login" data-i18n="nav_login">Login</a>
+                <a href="signup.html" class="btn-nav-signup" data-i18n="nav_signup">Sign Up</a>
+
+                <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-top">
+        <h1 data-i18n="market_title">Marketplace</h1>
+        <p data-i18n="market_sub">Browse fresh harvests directly from farmers</p>
+    </section>
+
+    <section class="filter-area">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search crop..." data-i18n-placeholder="search_ph">
+            <button onclick="searchCrops()" data-i18n="search_btn">Search</button>
+        </div>
+
+        <div class="filter-row">
+            <button class="filter-btn active" onclick="filterCrops('all', this)" data-i18n="filter_all">All</button>
+            <button class="filter-btn" onclick="filterCrops('Teff', this)">Teff</button>
+            <button class="filter-btn" onclick="filterCrops('Coffee', this)">Coffee</button>
+            <button class="filter-btn" onclick="filterCrops('Maize', this)">Maize</button>
+            <button class="filter-btn" onclick="filterCrops('Wheat', this)">Wheat</button>
+        </div>
+    </section>
+
+    <section class="crop-list">
+        <div class="crop-grid" id="cropGrid">
+
+            <div class="crop-card" data-crop="Teff">
+                <div class="crop-img">🌾</div>
+                <div class="crop-info">
+                    <h3>Teff</h3>
+                    <p class="farmer-name">Farmer: Abebe K.</p>
+                    <p class="crop-qty">100 Quintal</p>
+                    <p class="crop-price">12,000 ETB / Quintal</p>
+                    <p class="crop-loc">Addis Ababa</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+            <div class="crop-card" data-crop="Coffee">
+                <div class="crop-img">☕</div>
+                <div class="crop-info">
+                    <h3>Coffee</h3>
+                    <p class="farmer-name">Farmer: Marta T.</p>
+                    <p class="crop-qty">50 Quintal</p>
+                    <p class="crop-price">8,500 ETB / Quintal</p>
+                    <p class="crop-loc">Jimma</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+            <div class="crop-card" data-crop="Maize">
+                <div class="crop-img">🌽</div>
+                <div class="crop-info">
+                    <h3>Maize</h3>
+                    <p class="farmer-name">Farmer: Yonas B.</p>
+                    <p class="crop-qty">200 Quintal</p>
+                    <p class="crop-price">4,200 ETB / Quintal</p>
+                    <p class="crop-loc">Bako</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+            <div class="crop-card" data-crop="Wheat">
+                <div class="crop-img">🌾</div>
+                <div class="crop-info">
+                    <h3>Wheat</h3>
+                    <p class="farmer-name">Farmer: Solomon G.</p>
+                    <p class="crop-qty">80 Quintal</p>
+                    <p class="crop-price">5,000 ETB / Quintal</p>
+                    <p class="crop-loc">Debre Birhan</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+            <div class="crop-card" data-crop="Teff">
+                <div class="crop-img">🌾</div>
+                <div class="crop-info">
+                    <h3>White Teff</h3>
+                    <p class="farmer-name">Farmer: Hana M.</p>
+                    <p class="crop-qty">60 Quintal</p>
+                    <p class="crop-price">14,000 ETB / Quintal</p>
+                    <p class="crop-loc">Gojjam</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+            <div class="crop-card" data-crop="Coffee">
+                <div class="crop-img">☕</div>
+                <div class="crop-info">
+                    <h3>Green Coffee</h3>
+                    <p class="farmer-name">Farmer: Dawit L.</p>
+                    <p class="crop-qty">70 Quintal</p>
+                    <p class="crop-price">9,200 ETB / Quintal</p>
+                    <p class="crop-loc">Sidama</p>
+                    <a href="login.html" class="contact-btn" data-i18n="contact_farmer">Contact Farmer</a>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResult" class="no-result" style="display:none;" data-i18n="no_result">
+            No crops found.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>KEGEBEREW</h3>
+                <p data-i18n="footer_tagline">Direct farmer-to-trader marketplace.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                <a href="index.html" data-i18n="nav_home">Home</a>
+                <a href="marketplace.html" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="about.html" data-i18n="nav_about">About</a>
+                <a href="contact.html" data-i18n="nav_contact">Contact</a>
+            </div>
+            <div class="footer-contact">
+                <h4 data-i18n="nav_contact">Contact</h4>
+                <p>Email: info@kegeberew.et</p>
+                <p>Phone: +251 9XX XXX XXX</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KEGEBEREW. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/market.js"></script>
+</body>
+</html>
