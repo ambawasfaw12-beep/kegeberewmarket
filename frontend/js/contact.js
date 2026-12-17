@@ -1,9 +1,9 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded",  () => {
     let form = document.getElementById("contactForm");
     if (!form) return;
 
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
+    form.addEventListener("submit", event => {
+        event.preventDefault();
 
         let name = document.getElementById("cName").value.trim();
         let email = document.getElementById("cEmail").value.trim();

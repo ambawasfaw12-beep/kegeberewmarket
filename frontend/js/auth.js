@@ -4,8 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const loginForm = document.getElementById("loginForm");
     if (loginForm) {
-        loginForm.addEventListener("submit", function (e) {
-            e.preventDefault();
+        loginForm.addEventListener("submit", event => {
+            event.preventDefault();
 
             const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value.trim();
@@ -43,8 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const signupForm = document.getElementById("signupForm");
     if (signupForm) {
-        signupForm.addEventListener("submit", function (e) {
-            e.preventDefault();
+        signupForm.addEventListener("submit", event => {
+            event.preventDefault();
 
             const fullName = document.getElementById("fullName").value.trim();
             const email = document.getElementById("email").value.trim();

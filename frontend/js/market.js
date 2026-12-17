@@ -1,6 +1,7 @@
 function filterCrops(type, btn) {
     let cards = document.querySelectorAll(".crop-card");
     let shown = 0;
+    console.log(cards)
 
     let allBtns = document.querySelectorAll(".filter-btn");
     allBtns.forEach(function (b) {

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEGEBEREW - Farmer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dash-body">
+
+    <header class="top-bar">
+        <div class="bar-inner">
+            <a href="index.html" class="logo">KEGEBEREW</a>
+
+            <div class="right-side">
+                <div class="lang-pill">
+                    <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
+                </div>
+                <span class="user-name" id="userName">Abebe</span>
+                <a href="login.html" class="logout-btn" data-i18n="logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="dash-main">
+
+        <div class="welcome-box">
+            <h1 data-i18n="farmer_welcome">Welcome, Farmer</h1>
+            <p data-i18n="farmer_sub">Manage your harvests and see buyer requests</p>
+        </div>
+
+
+        <div class="sum-row">
+            <div class="sum-box">
+                <h3>3</h3>
+                <p data-i18n="sum_listings">My Listings</p>
+            </div>
+            <div class="sum-box">
+                <h3>5</h3>
+                <p data-i18n="sum_requests">Buyer Requests</p>
+            </div>
+            <div class="sum-box">
+                <h3>2</h3>
+                <p data-i18n="sum_deals">Completed Deals</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <h2 data-i18n="add_harvest">Add New Harvest</h2>
+            <form id="addForm">
+                <div class="row2">
+                    <div class="fld">
+                        <label data-i18n="crop_name">Crop Name</label>
+                        <input type="text" id="cropName" placeholder="e.g. Teff" data-i18n-placeholder="crop_name_ph">
+                    </div>
+                    <div class="fld">
+                        <label data-i18n="quantity">Quantity (Quintal)</label>
+                        <input type="number" id="qty" placeholder="100" data-i18n-placeholder="quantity_ph">
+                    </div>
+                </div>
+                <div class="row2">
+                    <div class="fld">
+                        <label data-i18n="price">Price (ETB / Quintal)</label>
+                        <input type="number" id="price" placeholder="12000" data-i18n-placeholder="price_ph">
+                    </div>
+                    <div class="fld">
+                        <label data-i18n="location">Location</label>
+                        <input type="text" id="loc" placeholder="e.g. Addis Ababa" data-i18n-placeholder="location_ph">
+                    </div>
+                </div>
+                <button type="submit" class="main-btn" data-i18n="save_btn">Save Harvest</button>
+            </form>
+        </div>
+
+        <div class="box">
+            <h2 data-i18n="my_listings">My Harvests</h2>
+            <table class="list-table" id="myTable">
+                <thead>
+                    <tr>
+                        <th data-i18n="th_crop">Crop</th>
+                        <th data-i18n="th_qty">Quantity</th>
+                        <th data-i18n="th_price">Price</th>
+                        <th data-i18n="th_loc">Location</th>
+                        <th data-i18n="th_status">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Teff</td>
+                        <td>100</td>
+                        <td>12,000</td>
+                        <td>Addis Ababa</td>
+                        <td><span class="status ok">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>Coffee</td>
+                        <td>50</td>
+                        <td>8,500</td>
+                        <td>Jimma</td>
+                        <td><span class="status ok">Active</span></td>
+                    </tr>
+                    <tr>
+                        <td>Maize</td>
+                        <td>200</td>
+                        <td>4,200</td>
+                        <td>Bako</td>
+                        <td><span class="status wait">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script src="js/lang.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
