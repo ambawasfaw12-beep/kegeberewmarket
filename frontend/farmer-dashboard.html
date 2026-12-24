@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +8,6 @@
     <link rel="stylesheet" href="css/pages.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
-
 <body class="dash-body">
 
     <header class="top-bar">
@@ -21,12 +19,11 @@
                     <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
                     <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
                 </div>
-                <span class="user-name" id="userName">Abebe</span>
-                <a href="login.html" class="logout-btn" data-i18n="logout">Logout</a>
+                <span class="user-name" id="userName">Farmer</span>
+                <a href="#" class="logout-btn" onclick="doLogout()" data-i18n="logout">Logout</a>
             </div>
         </div>
     </header>
-
 
     <main class="dash-main">
 
@@ -35,22 +32,22 @@
             <p data-i18n="farmer_sub">Manage your harvests and see buyer requests</p>
         </div>
 
-
         <div class="sum-row">
             <div class="sum-box">
-                <h3>3</h3>
+                <h3 id="countCrops">0</h3>
                 <p data-i18n="sum_listings">My Listings</p>
             </div>
             <div class="sum-box">
-                <h3>5</h3>
+                <h3>0</h3>
                 <p data-i18n="sum_requests">Buyer Requests</p>
             </div>
             <div class="sum-box">
-                <h3>2</h3>
+                <h3>0</h3>
                 <p data-i18n="sum_deals">Completed Deals</p>
             </div>
         </div>
 
+        <!-- add harvest -->
         <div class="box">
             <h2 data-i18n="add_harvest">Add New Harvest</h2>
             <form id="addForm">
@@ -78,6 +75,7 @@
             </form>
         </div>
 
+        <!-- listings -->
         <div class="box">
             <h2 data-i18n="my_listings">My Harvests</h2>
             <table class="list-table" id="myTable">
@@ -90,36 +88,31 @@
                         <th data-i18n="th_status">Status</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>Teff</td>
-                        <td>100</td>
-                        <td>12,000</td>
-                        <td>Addis Ababa</td>
-                        <td><span class="status ok">Active</span></td>
-                    </tr>
-                    <tr>
-                        <td>Coffee</td>
-                        <td>50</td>
-                        <td>8,500</td>
-                        <td>Jimma</td>
-                        <td><span class="status ok">Active</span></td>
-                    </tr>
-                    <tr>
-                        <td>Maize</td>
-                        <td>200</td>
-                        <td>4,200</td>
-                        <td>Bako</td>
-                        <td><span class="status wait">Pending</span></td>
-                    </tr>
-                </tbody>
+                <tbody></tbody>
             </table>
+        </div>
+
+        <!-- messages (real) -->
+        <div class="box">
+            <h2 data-i18n="messages_title">Messages</h2>
+
+            <div class="msg-layout">
+                <div class="contact-list" id="contactList"></div>
+                <div class="chat-box">
+                    <div class="chat-head" id="chatHead">Select a contact</div>
+                    <div class="chat-body" id="chatBody"></div>
+                    <div class="send-line">
+                        <input type="text" id="msgInput" placeholder="Write a message..." data-i18n-placeholder="msg_ph">
+                        <button class="main-btn small" onclick="sendMsg()" data-i18n="send">Send</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </main>
 
     <script src="js/lang.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/messages.js"></script>
 </body>
-
 </html>

@@ -274,3 +274,99 @@
         font-size: 0.8rem;
     }
 }
+
+.msg-layout {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.contact-list {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(66,185,131,0.2);
+    border-radius: 10px;
+    padding: 12px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.contact-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.04);
+}
+
+.contact-item:hover {
+    background: rgba(66,185,131,0.15);
+}
+
+.contact-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.contact-item small {
+    font-size: 0.75rem;
+    color: #9db3a9;
+}
+
+.chat-box {
+    flex: 2;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(66,185,131,0.2);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-head {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #42b983;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.chat-body {
+    flex: 1;
+    min-height: 140px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.msg-bubble {
+    background: rgba(66,185,131,0.12);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+.msg-bubble strong {
+    font-size: 0.78rem;
+    color: #42b983;
+}
+
+.msg-bubble p {
+    font-size: 0.85rem;
+    color: #e2ece7;
+    margin-top: 3px;
+}
+
+.no-msg {
+    color: #9db3a9;
+    font-size: 0.85rem;
+    padding: 10px;
+}
+
+@media (max-width: 700px) {
+    .msg-layout {
+        flex-direction: column;
+    }
+}

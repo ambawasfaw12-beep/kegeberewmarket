@@ -1,11 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
     const t = () => translations[currentLang];
 
-
+    // LOGIN FORM
     const loginForm = document.getElementById("loginForm");
     if (loginForm) {
-        loginForm.addEventListener("submit", event => {
-            event.preventDefault();
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
 
             const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value.trim();
@@ -33,18 +33,38 @@ document.addEventListener("DOMContentLoaded", () => {
                 isValid = false;
             }
 
-            if (isValid) {
-                console.log("Login validated:", { email, password });
-                alert(currentLang === "am" ? "መግቢያ ተሳክቷል!" : "Login successful! Redirecting...");
-                window.location.href = "marketplace.html";
-            }
+            if (!isValid) return;
+
+            // send to backend
+            fetch("../backend/login.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, password: password })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ok) {
+                        // redirect based on role
+                        if (data.role === "farmer") {
+                            window.location.href = "farmer-dashboard.html";
+                        } else {
+                            window.location.href = "trader-dashboard.html";
+                        }
+                    } else {
+                        alert(data.msg || "Login failed");
+                    }
+                })
+                .catch(err => {
+                    alert("Server error: " + err.message);
+                });
         });
     }
 
+    // SIGNUP FORM
     const signupForm = document.getElementById("signupForm");
     if (signupForm) {
-        signupForm.addEventListener("submit", event => {
-            event.preventDefault();
+        signupForm.addEventListener("submit", function (e) {
+            e.preventDefault();
 
             const fullName = document.getElementById("fullName").value.trim();
             const email = document.getElementById("email").value.trim();
@@ -107,16 +127,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 isValid = false;
             }
 
-            if (isValid) {
-                console.log("Signup validated:", {
-                    fullName,
-                    email,
-                    phone,
+            if (!isValid) return;
+
+            // send to backend
+            fetch("../backend/signup.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    full_name: fullName,
+                    email: email,
+                    phone: phone,
+                    password: password,
                     role: role.value
+                })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ok) {
+                        alert(currentLang === "am" ? "ምዝገባ ተሳክቷል! ወደ መግቢያ ይሂዱ" : "Account created! Please login.");
+                        window.location.href = "login.html";
+                    } else {
+                        alert(data.msg || "Signup failed");
+                    }
+                })
+                .catch(err => {
+                    alert("Server error: " + err.message);
                 });
-                alert(currentLang === "am" ? "ምዝገባ ተሳክቷል!" : "Account created! Redirecting to login...");
-                window.location.href = "login.html";
-            }
         });
     }
 });

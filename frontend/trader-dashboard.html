@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KEGEBEREW - Trader Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pages.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
-
 <body class="dash-body">
 
     <header class="top-bar">
@@ -22,14 +19,13 @@
                     <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">EN</button>
                     <button id="lang-am" class="lang-btn" onclick="setLanguage('am')">አማ</button>
                 </div>
-                <span class="user-name" id="userName">Marta</span>
-                <a href="login.html" class="logout-btn" data-i18n="logout">Logout</a>
+                <span class="user-name" id="userName">Trader</span>
+                <a href="#" class="logout-btn" onclick="doLogout()" data-i18n="logout">Logout</a>
             </div>
         </div>
     </header>
 
     <main class="dash-main">
-
 
         <div class="welcome-box">
             <h1 data-i18n="trader_welcome">Welcome, Trader</h1>
@@ -38,62 +34,47 @@
 
         <div class="sum-row">
             <div class="sum-box">
-                <h3>6</h3>
+                <h3 id="countCrops">0</h3>
                 <p data-i18n="sum_available">Available Crops</p>
             </div>
             <div class="sum-box">
-                <h3>4</h3>
+                <h3>0</h3>
                 <p data-i18n="sum_contacted">Farmers Contacted</p>
             </div>
             <div class="sum-box">
-                <h3>1</h3>
+                <h3>0</h3>
                 <p data-i18n="sum_bought">Deals Bought</p>
             </div>
         </div>
 
+        <!-- find crops -->
         <div class="box">
             <h2 data-i18n="find_crops">Find Crops</h2>
             <div class="search-line">
-                <input type="text" id="tSearch" placeholder="Search crop name..."
-                    data-i18n-placeholder="search_crop_ph">
+                <input type="text" id="tSearch" placeholder="Search crop name..." data-i18n-placeholder="search_crop_ph">
                 <button class="main-btn small" onclick="searchTrader()" data-i18n="search_btn">Search</button>
             </div>
         </div>
 
+        <!-- available harvests -->
         <div class="box">
             <h2 data-i18n="avail_listings">Available Harvests</h2>
-            <div class="card-grid" id="tradGrid">
-                
-                <div class="c-card">
-                    <h3>Teff</h3>
-                    <p>Farmer: Abebe K.</p>
-                    <p>100 Quintal</p>
-                    <p class="p-green">12,000 ETB</p>
-                    <a href="#" class="main-btn small" data-i18n="contact">Contact</a>
-                </div>
+            <div class="card-grid" id="tradGrid"></div>
+        </div>
 
-                <div class="c-card">
-                    <h3>Coffee</h3>
-                    <p>Farmer: Marta T.</p>
-                    <p>50 Quintal</p>
-                    <p class="p-green">8,500 ETB</p>
-                    <a href="#" class="main-btn small" data-i18n="contact">Contact</a>
-                </div>
+        <!-- messages (real) -->
+        <div class="box">
+            <h2 data-i18n="messages_title">Messages</h2>
 
-                <div class="c-card">
-                    <h3>Maize</h3>
-                    <p>Farmer: Yonas B.</p>
-                    <p>200 Quintal</p>
-                    <p class="p-green">4,200 ETB</p>
-                    <a href="#" class="main-btn small" data-i18n="contact">Contact</a>
-                </div>
-
-                <div class="c-card">
-                    <h3>Wheat</h3>
-                    <p>Farmer: Solomon G.</p>
-                    <p>80 Quintal</p>
-                    <p class="p-green">5,000 ETB</p>
-                    <a href="#" class="main-btn small" data-i18n="contact">Contact</a>
+            <div class="msg-layout">
+                <div class="contact-list" id="contactList"></div>
+                <div class="chat-box">
+                    <div class="chat-head" id="chatHead">Select a contact</div>
+                    <div class="chat-body" id="chatBody"></div>
+                    <div class="send-line">
+                        <input type="text" id="msgInput" placeholder="Write a message..." data-i18n-placeholder="msg_ph">
+                        <button class="main-btn small" onclick="sendMsg()" data-i18n="send">Send</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -102,6 +83,6 @@
 
     <script src="js/lang.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/messages.js"></script>
 </body>
-
 </html>
